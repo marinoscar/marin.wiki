@@ -50,4 +50,34 @@ Create separate configuration files for each website in the `/etc/nginx/sites-av
 In each configuration file, define the `server{...}` block for the respective website. 
 
 Here's a basic example
+```bash
+  server {
+    listen 80;
+    server_name marin.cr www.marin.cr;
+    root /var/www/marin_cr;
+    index index.html;
 
+    # Configure the SignalR Endpoint
+    location / {
+      # App server url
+      proxy_pass http://localhost:5000;
+
+      # Configuration for WebSockets
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection $connection_upgrade;
+      proxy_cache off;
+      # WebSockets were implemented after http/1.0
+      proxy_http_version 1.1;
+
+      # Configuration for ServerSentEvents
+      #proxy_buffering off;
+
+      # Configuration for LongPolling or if your KeepAliveInterval is longer than 60 seconds
+      proxy_read_timeout 100s;
+
+      proxy_set_header Host $host;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+```
