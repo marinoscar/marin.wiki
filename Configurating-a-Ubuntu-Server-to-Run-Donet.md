@@ -111,3 +111,93 @@ Configure the certs to be renewed automatically
 
 `0 12 * * * /usr/bin/certbot renew --quiet`
 
+# Create Package for Publishing
+On Visual Studio create a publish for the local file with the following configuration
+```
+Delete existing files: true
+Configuration: Release
+Target Framework: net6.0
+Target Runtime: linux-x64
+```
+
+Copy all of the files to the destination for example `/var/www/example.com`
+
+# Create the .NET Service
+Here are details on [how to do it](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx?view=aspnetcore-7.0&tabs=linux-ubuntu#create-the-service-file)
+Run the command to create a service file
+
+`sudo nano /etc/systemd/system/example-app.service`
+
+In the editor create the following configuration
+```bash
+[Unit]
+Description=Marin App Runing on Linux
+
+[Service]
+# Update with working directory
+WorkingDirectory=/var/www/example.com
+# Update with DLL entry point
+ExecStart=/usr/bin/dotnet /var/www/example.com/example-app.dll
+Restart=always
+# Restart service after 10 seconds if the dotnet service crashes:
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=dotnet-example
+User=www-data
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+
+[Install]
+WantedBy=multi-user.target
+
+```
+
+After validate the service is operatinal
+
+Enable service
+
+`sudo systemctl enable example-app.service`
+
+Start Service 
+
+`sudo systemctl start example-app.service`
+
+
+Verify status
+
+`sudo systemctl status example-app.service`
+
+
+View Logs
+
+`sudo journalctl -fu example-app.service --since "2016-10-18" --until "2016-10-18 04:00"`
+
+**Application should be ready to run**
+
+# Redeploy the application
+
+Stop NGINX
+
+`sudo systemctl stop nginx`
+Stop Service: `sudo systemctl stop example-app.service`
+
+Check status: `sudo systemctl status example-app.service`
+
+Delete all of the files in the dir `/var/www/example.com`
+`sudo rm -rf *`
+
+Update Service 
+
+`sudo nano /etc/systemd/system/example-app.service`
+
+Reload service
+`sudo systemctl daemon-reload`
+
+Start Service 
+`sudo systemctl start example-app.service`
+
+Verify status
+`sudo systemctl status example-app.service`
+
+Restart the server: `sudo systemctl restart nginx && sudo nginx -s reload`
+
