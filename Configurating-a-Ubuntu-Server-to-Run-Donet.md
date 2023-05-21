@@ -53,8 +53,8 @@ Here's a basic example
 ```bash
   server {
     listen 80;
-    server_name marin.cr www.marin.cr;
-    root /var/www/marin_cr;
+    server_name example.com www.example.com;
+    root /var/www/example.com;
     index index.html;
 
     # Configure the SignalR Endpoint
@@ -79,5 +79,35 @@ Here's a basic example
       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
     }
-
 ```
+Create a symbolic link to enable each website's configuration file in the `/etc/nginx/sites-enabled/` directory. Use the ln command to create the link. For example:
+
+`sudo ln -s /etc/nginx/sites-available/example.com.conf /etc/nginx/sites-enabled/`
+
+Repeat steps 1-3 for each website you want to configure, creating separate configuration files and symbolic links for each.
+
+Test the Nginx configuration to ensure there are no syntax errors:
+
+`sudo nginx -t`
+
+If the test is successful, restart Nginx to apply the new configuration:
+
+`sudo systemctl restart nginx`
+
+# Enable SSL with Let's encrypt
+Details of how to do it are on [this article](https://www.nginx.com/blog/using-free-ssltls-certificates-from-lets-encrypt-with-nginx/)
+
+Here are the steps:
+
+`sudo apt-get install certbot`
+
+`sudo apt-get install python3-certbot-nginx`
+
+Run the commands to create the certificate based on the configuration above
+`sudo certbot --nginx -d example.com -d www.example.com`
+
+Configure the certs to be renewed automatically
+`crontab -e`
+
+`0 12 * * * /usr/bin/certbot renew --quiet`
+
