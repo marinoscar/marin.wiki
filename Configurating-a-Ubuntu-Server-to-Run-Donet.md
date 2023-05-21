@@ -179,6 +179,7 @@ View Logs
 Stop NGINX
 
 `sudo systemctl stop nginx`
+
 Stop Service: `sudo systemctl stop example-app.service`
 
 Check status: `sudo systemctl status example-app.service`
