@@ -42,6 +42,8 @@ Apply the config
 # Install .NET on Ubuntu
 Follow the instructions on [this article](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu#im-using-ubuntu-2210-or-2304-and-i-only-need-net-60-or-net-70)
 
+Details for .NET 6 [here](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu-2204)
+
 # Configure NGINX
 Create separate configuration files for each website in the `/etc/nginx/sites-available/` directory. You can use any descriptive name for the configuration file, such as example.com.conf. For example:
 
