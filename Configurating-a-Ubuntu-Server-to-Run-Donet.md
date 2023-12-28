@@ -61,7 +61,7 @@ Here's a basic example
 
     # Configure the SignalR Endpoint
     location / {
-      # App server url
+      # IMPORTANT App server url, needs to match with the configuration of the dotnet server
       proxy_pass http://localhost:5000;
 
       # Configuration for WebSockets
@@ -148,6 +148,9 @@ SyslogIdentifier=dotnet-example
 User=www-data
 Environment=ASPNETCORE_ENVIRONMENT=Production
 Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+# This section is important to make sure you don't have conflicts with other apps running in the server
+Environment=ASPNETCORE_HTTPS_PORT=5001
+Environment=ASPNETCORE_URLS=http://localhost:5000;https://localhost:5001
 
 [Install]
 WantedBy=multi-user.target
