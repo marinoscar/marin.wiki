@@ -60,7 +60,9 @@ As described in the block above there my be an instance in which in the Linux en
 
 There is a guide on how to solve the problem here
 
+
 https://github.com/googleapis/google-api-dotnet-client/issues/1899
+
 
 At any rate you can also add the following code to solve the problem in a two-part approach.
 
